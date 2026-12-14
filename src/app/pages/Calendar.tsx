@@ -63,17 +63,6 @@ type CalendarEvent = {
 export function Calendar() {
   const events: CalendarEvent[] = [
     {
-      id: 2,
-      date: "5–6 декабря 2026",
-      city: "Москва / Реутов",
-      title: "SN Sport&Art",
-      status: "registration-closed",
-      tags: ["Сдача разрядов", "Арт", "Спорт"],
-      image: eventImage("sn-december-2026"),
-      imageSrcSet: eventSrcSet("sn-december-2026"),
-      imageAlt: "Афиша SN Sport & Art: 5–6 декабря 2026, Москва / Реутов",
-    },
-    {
       id: 3,
       date: "20–21 февраля 2027",
       city: "Краснодар",

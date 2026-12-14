@@ -39,6 +39,15 @@ const federationFinalImage = new URL(
 export function Reports() {
   const reports: Report[] = [
     {
+      id: 4,
+      title: "SN Sport&Art",
+      date: "5–6 декабря 2026 года",
+      location: "Москва / Реутов",
+      image: new URL("../../assets/sn-december-2026-photo.jpg", import.meta.url).href,
+      resultsUrl: "https://docs.google.com/spreadsheets/d/1L3tCEikObZdum6FHE_foKk4WdrfNtIpUL-eBVyk8Dgk/edit?gid=0#gid=0",
+      photosUrl: "https://dimaber.ru/disk/sn-artistic-champ-2026",
+    },
+    {
       id: 3,
       title: "SN Artistic Championship",
       date: "17 октября 2026 года",

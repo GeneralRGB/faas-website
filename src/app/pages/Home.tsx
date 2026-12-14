@@ -104,7 +104,7 @@ export function Home() {
                 Предстоящее соревнование
               </div>
               <h2 className="text-3xl font-bold text-gray-950 md:text-4xl">
-                SN Sport&Art
+                Южный рубеж
               </h2>
             </div>
             <Link
@@ -118,11 +118,11 @@ export function Home() {
           <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
             <div className="grid md:grid-cols-[260px_1fr]">
               <ImageWithFallback
-                src={eventImage("sn-december-2026")}
-                srcSet={eventSrcSet("sn-december-2026")}
+                src={eventImage("south-frontier")}
+                srcSet={eventSrcSet("south-frontier")}
                 sizes="(min-width: 768px) 260px, 100vw"
                 loading="lazy" decoding="async"
-                alt="Афиша SN Sport & Art, 5–6 декабря 2026, Москва / Реутов"
+                alt="Эмблема чемпионата «Южный рубеж», Краснодар"
                 className="h-64 w-full object-cover md:h-full"
               />
               <div className="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8">
@@ -133,16 +133,16 @@ export function Home() {
                   <div className="flex flex-wrap gap-x-6 gap-y-3 text-gray-700">
                     <span className="inline-flex items-center gap-2 font-medium">
                       <CalendarDays size={19} className="text-blue-600" />
-                      5–6 декабря 2026
+                      20–21 февраля 2027
                     </span>
                     <span className="inline-flex items-center gap-2 font-medium">
-                      <MapPin size={19} className="text-blue-600" /> Москва / Реутов
+                      <MapPin size={19} className="text-blue-600" /> Краснодар
                     </span>
                   </div>
                 </div>
                 <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                  <span className="rounded-full bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-600">
-                    Регистрация завершена
+                  <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+                    Скоро откроется регистрация
                   </span>
                   <Link
                     to="/calendar"
