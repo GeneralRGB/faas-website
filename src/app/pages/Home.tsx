@@ -133,7 +133,7 @@ export function Home() {
                   <div className="flex flex-wrap gap-x-6 gap-y-3 text-gray-700">
                     <span className="inline-flex items-center gap-2 font-medium">
                       <CalendarDays size={19} className="text-blue-600" />
-                      20–21 февраля 2027
+                      26–28 февраля 2027
                     </span>
                     <span className="inline-flex items-center gap-2 font-medium">
                       <MapPin size={19} className="text-blue-600" /> Краснодар
@@ -141,9 +141,14 @@ export function Home() {
                   </div>
                 </div>
                 <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                  <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
-                    Скоро откроется регистрация
-                  </span>
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSdBqKXinva1jaujqoOPiO_4RLg5Pp7o5_LA3qRv-zSFKzOxgQ/viewform"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                  >
+                    Подать заявку <ArrowRight size={17} />
+                  </a>
                   <Link
                     to="/calendar"
                     className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"

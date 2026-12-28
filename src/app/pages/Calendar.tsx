@@ -64,10 +64,11 @@ export function Calendar() {
   const events: CalendarEvent[] = [
     {
       id: 3,
-      date: "20–21 февраля 2027",
+      date: "26–28 февраля 2027",
       city: "Краснодар",
       title: "Южный рубеж",
-      status: "coming-soon",
+      status: "registration-open",
+      registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdBqKXinva1jaujqoOPiO_4RLg5Pp7o5_LA3qRv-zSFKzOxgQ/viewform",
       tags: ["Сдача разрядов", "Арт", "Спорт"],
       image: eventImage("south-frontier"),
       imageSrcSet: eventSrcSet("south-frontier"),
