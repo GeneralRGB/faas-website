@@ -1,3 +1,5 @@
+import { PaymentResult, paymentEnabled } from "./components/Payment";
+import { Shop } from "./pages/Shop";
 import { createBrowserRouter } from "react-router";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
@@ -12,6 +14,8 @@ export const router = createBrowserRouter([
     path: "/",
     Component: Layout,
     children: [
+      ...(paymentEnabled ? [{ path: "payment/result", Component: PaymentResult }] : []),
+      { path: "shop", Component: Shop },
       { index: true, Component: Home },
       { path: "calendar", Component: Calendar },
       { path: "reports", Component: Reports },

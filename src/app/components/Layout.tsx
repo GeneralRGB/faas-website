@@ -1,3 +1,4 @@
+import { Cart, useCart } from "./Cart";
 import { Outlet, Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ const logoImage = new URL(
 
 export function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const cart = useCart();
   const location = useLocation();
 
   useEffect(() => {
@@ -27,6 +29,7 @@ export function Layout() {
 
   const navItems = [
     { path: "/calendar", label: "Соревнования" },
+    { path: "/shop", label: "Взносы" },
     { path: "/participation", label: "Документы" },
     { path: "/reports", label: "Результаты и фото" },
     { path: "/about", label: "О федерации" },
@@ -56,19 +59,19 @@ export function Layout() {
               />
               <div className="hidden sm:block">
                 <div className="text-2xl font-bold text-blue-700">FAAS</div>
-                <div className="max-w-[275px] text-sm leading-tight text-gray-600">
+                <div className="max-w-[225px] text-sm leading-tight text-gray-600">
                   Федерация воздушной гимнастики и пилонного спорта
                 </div>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden items-center space-x-1 lg:flex">
+            <div className="hidden items-center space-x-1 xl:flex">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-all xl:px-4 xl:text-base ${
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-all xl:px-2.5 ${
                     isActive(item.path)
                       ? "bg-blue-600 text-white"
                       : "text-gray-700 hover:text-blue-600 hover:bg-blue-50"
@@ -79,14 +82,17 @@ export function Layout() {
               ))}
             </div>
 
-            {/* Mobile Menu Button */}
+            <div className="ml-auto flex items-center gap-2 xl:ml-0">
+              <Link to="/shop" className="p-2 font-medium text-blue-700 xl:hidden" onClick={() => setMobileMenuOpen(false)}>Взносы</Link>
+              <Cart cart={cart} onOpen={() => setMobileMenuOpen(false)} />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-lg p-2 text-gray-700 transition-colors hover:bg-gray-100 lg:hidden"
+              className="rounded-lg p-2 text-gray-700 transition-colors hover:bg-gray-100 xl:hidden"
               aria-label={mobileMenuOpen ? "Закрыть меню" : "Открыть меню"}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
+            </div>
           </div>
         </div>
 
@@ -97,7 +103,7 @@ export function Layout() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="border-t border-gray-200 bg-white lg:hidden"
+              className="border-t border-gray-200 bg-white xl:hidden"
             >
               <div className="px-4 py-4 space-y-2">
                 {navItems.map((item) => (
@@ -122,7 +128,7 @@ export function Layout() {
 
       {/* Main Content */}
       <main className="pt-24">
-        <Outlet />
+        <Outlet context={cart} />
       </main>
 
       {/* Footer */}
