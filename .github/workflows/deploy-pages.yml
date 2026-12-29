@@ -34,10 +34,16 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          VITE_PAYMENT_GATEWAY: ${{ vars.VITE_PAYMENT_GATEWAY }}
         run: npm run build
 
       - name: Add SPA fallback
-        run: cp dist/index.html dist/404.html
+        run: |
+          cp dist/index.html dist/404.html
+          mkdir -p dist/shop dist/payment/result
+          cp dist/index.html dist/shop/index.html
+          cp dist/index.html dist/payment/result/index.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
